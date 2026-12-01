@@ -4,8 +4,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#0a0a08">
-<title>Mavionix Technologies — Build. Scale. Transform.</title>
-<meta name="description" content="Mavionix Technologies builds reliable web, mobile, cloud, API and AI solutions for businesses in Bengaluru, India.">
+<title>Mavionix Tech Private Limited | Build. Scale. Transform.</title>
+<meta name="description" content="Mavionix Tech Private Limited is a Bengaluru-based software company building digital products, web and mobile platforms, cloud systems and AI-powered solutions. Discover BedNear, our upcoming PG discovery platform.">
 <link rel="icon" href="mavionix-logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -381,7 +381,9 @@ section{position:relative;padding:140px 0}
 }
 @media(max-width:800px){
   .stats-row{grid-template-columns:1fr 1fr;gap:40px 24px}
+  .company-principles{grid-template-columns:1fr 1fr}
 }
+.company-principles{grid-template-columns:repeat(3,1fr)}
 .stat-item .num{
   font-family:var(--serif);font-size:clamp(40px,5vw,64px);
   line-height:1;color:var(--gold);letter-spacing:-.02em;
@@ -439,15 +441,6 @@ section{position:relative;padding:140px 0}
 .bento-desc{
   font-size:14px;color:var(--bone-dim);line-height:1.6;
 }
-.bento-tags{
-  margin-top:20px;display:flex;flex-wrap:wrap;gap:6px;
-}
-.bento-tags span{
-  font-family:var(--mono);font-size:10px;
-  padding:4px 10px;border:1px solid var(--line);
-  border-radius:999px;color:var(--bone-faint);
-  letter-spacing:.05em;
-}
 .bento-item.lg{grid-column:span 3}
 .bento-item.md{grid-column:span 2}
 .bento-item.sm{grid-column:span 2}
@@ -464,7 +457,7 @@ section{position:relative;padding:140px 0}
 
 /* ============ WORK (horizontal) ============ */
 .work-section{
-  height:400vh;
+  height:240vh;
   padding:0;
 }
 .work-sticky{
@@ -564,282 +557,111 @@ section{position:relative;padding:140px 0}
   .work-card{scroll-snap-align:start;width:80vw;height:auto;min-height:400px}
 }
 
-/* ============ PINGO ============ */
-.pingo{
-  background:linear-gradient(180deg,var(--ink) 0%,var(--ink-2) 100%);
+
+/* ============ BEDNEAR PRODUCT SHOWCASE ============ */
+.bednear{
+  background:linear-gradient(180deg,var(--ink) 0%,#11100d 55%,var(--ink-2) 100%);
   border-top:1px solid var(--line);
   border-bottom:1px solid var(--line);
+  overflow:hidden;
 }
-.pingo-grid{
+.bednear-grid{
   display:grid;grid-template-columns:1fr 1fr;
-  gap:80px;align-items:center;
+  gap:70px;align-items:center;
 }
-@media(max-width:900px){.pingo-grid{grid-template-columns:1fr;gap:48px}}
-.pingo-copy h2{
-  font-size:clamp(32px,4.4vw,60px);
-  line-height:1.02;letter-spacing:-.03em;
-  font-weight:400;margin-bottom:28px;
-}
-.pingo-copy h2 em{font-family:var(--serif);font-style:italic;color:var(--gold)}
-.pingo-copy p{
-  color:var(--bone-dim);font-size:16px;line-height:1.7;
-  margin-bottom:32px;max-width:520px;
-}
-.pingo-points{
-  display:grid;grid-template-columns:1fr 1fr;gap:1px;
-  background:var(--line);border:1px solid var(--line);
-  border-radius:14px;overflow:hidden;
-}
-.pingo-points div{
-  background:var(--ink-2);padding:20px 22px;
-  font-size:13px;color:var(--bone-dim);
-  display:flex;align-items:center;gap:12px;
-  transition:background .3s;
-}
-.pingo-points div:hover{background:var(--ink-3);color:var(--bone)}
-.pingo-points div::before{
-  content:'◆';color:var(--gold);font-size:8px;
-}
-.api-card{
-  background:#000;
-  border:1px solid var(--line);
-  border-radius:14px;
-  overflow:hidden;
-  box-shadow:0 40px 100px -30px rgba(0,0,0,.9);
-}
-.api-head{
-  display:flex;align-items:center;gap:8px;
-  padding:14px 18px;border-bottom:1px solid var(--line);
-  background:var(--ink-2);
-}
-.api-head span{
-  width:10px;height:10px;border-radius:50%;
-  background:var(--bone-faint);opacity:.4;
-}
-.api-head span:first-child{background:#c9a86c;opacity:.8}
-.api-head .path{
-  margin-left:12px;font-family:var(--mono);font-size:11px;
-  color:var(--bone-faint);letter-spacing:.08em;
-}
-.api-body{
-  padding:24px;font-family:var(--mono);font-size:13px;
-  line-height:1.9;color:var(--bone-dim);
-}
-.api-body .method{color:#7ec96b}
-.api-body .url{color:var(--bone)}
-.api-body .key{color:var(--gold-2)}
-.api-body .str{color:#c9e5b5}
-
-/* ============ TECH STACK (layered architecture) ============ */
-.stack-wrap{
-  margin-top:80px;
-  position:relative;
-}
-
-.stack-row{
-  display:grid;
-  grid-template-columns:180px 1fr;
-  gap:24px;
-  align-items:center;
-  position:relative;
-}
-
-.stack-label{
-  display:flex;
-  align-items:center;
-  gap:16px;
-  font-family:var(--mono);
-  font-size:11px;
-  letter-spacing:.2em;
-  color:var(--bone-faint);
-  text-transform:uppercase;
-  transition:color .4s var(--ease);
-}
-
-.stack-label .idx{
-  color:var(--gold);
-  font-weight:500;
-  flex-shrink:0;
-}
-
-.stack-label b{
-  font-weight:500;
-  color:inherit;
-  letter-spacing:.2em;
-}
-
-.stack-row:hover .stack-label{
-  color:var(--gold);
-}
-
-.stack-shelf{
-  position:relative;
-  padding:30px 36px;
-  background:var(--ink-2);
-  border:1px solid var(--line);
-  border-radius:16px;
-  display:flex;
-  flex-wrap:wrap;
-  gap:8px 26px;
-  align-items:center;
-  transition:all .55s var(--ease);
-  overflow:hidden;
-}
-
-.stack-shelf::before{
-  content:'';
-  position:absolute;
-  inset:0;
-  background:radial-gradient(
-    circle at var(--mx, 50%) var(--my, 50%),
-    rgba(212,177,112,.07),
-    transparent 45%
-  );
-  opacity:0;
-  transition:opacity .5s;
-  pointer-events:none;
-}
-.stack-shelf:hover::before{opacity:1}
-
-.stack-shelf::after{
-  content:'';
-  position:absolute;
-  top:0;left:0;
-  width:60px;height:1px;
-  background:linear-gradient(90deg,var(--gold),transparent);
-  opacity:0;
-  transition:opacity .5s,width .6s var(--ease);
-}
-.stack-shelf:hover::after{
-  opacity:.8;
-  width:140px;
-}
-
-.stack-shelf:hover{
-  border-color:var(--line-strong);
-  background:var(--ink-3);
-  transform:translateX(8px);
-  box-shadow:-20px 20px 60px -30px rgba(212,177,112,.15);
-}
-
-.stack-chip{
-  font-size:15px;
-  color:var(--bone-dim);
-  font-weight:400;
-  letter-spacing:-.005em;
-  position:relative;
-  transition:color .3s,transform .4s var(--ease);
-  display:inline-flex;
-  align-items:center;
-  gap:10px;
-  cursor:default;
-}
-
-.stack-chip::before{
-  content:'';
-  width:4px;
-  height:4px;
-  border-radius:50%;
-  background:var(--gold);
-  opacity:.25;
-  transition:opacity .3s,box-shadow .3s,transform .3s;
-  flex-shrink:0;
-}
-
-.stack-chip:hover{
-  color:var(--bone);
-  transform:translateX(2px);
-}
-.stack-chip:hover::before{
-  opacity:1;
-  box-shadow:0 0 10px var(--gold);
-  transform:scale(1.4);
-}
-
-.stack-link{
-  grid-column:2;
-  height:36px;
-  display:flex;
-  justify-content:center;
-  align-items:center;
-  position:relative;
-  padding-left:36px;
-}
-.stack-link::before{
-  content:'';
-  width:1px;
-  height:100%;
-  background:linear-gradient(
-    180deg,
-    rgba(212,177,112,0) 0%,
-    rgba(212,177,112,.35) 50%,
-    rgba(212,177,112,0) 100%
-  );
-  position:relative;
-}
-.stack-link::after{
-  content:'';
-  position:absolute;
-  top:50%;
-  left:calc(50% + 36px);
-  transform:translate(-50%,-50%);
-  width:6px;
-  height:6px;
-  border-radius:50%;
-  background:var(--ink);
-  border:1px solid var(--line-strong);
-  transition:all .4s var(--ease);
-}
-.stack-link:hover::after{
-  background:var(--gold);
-  box-shadow:0 0 12px var(--gold);
-}
-
-.stack-count{
-  position:absolute;
-  right:24px;
-  top:50%;
-  transform:translateY(-50%);
-  font-family:var(--mono);
-  font-size:10px;
-  letter-spacing:.15em;
-  color:var(--bone-faint);
-  opacity:0;
-  transition:opacity .4s,color .4s;
-}
-.stack-shelf:hover .stack-count{
-  opacity:1;
-  color:var(--gold);
-}
-
-@media (max-width:900px){
-  .stack-row{
-    grid-template-columns:110px 1fr;
-    gap:16px;
-  }
-  .stack-shelf{
-    padding:24px 24px;
-    gap:6px 20px;
-  }
-  .stack-chip{font-size:14px;}
-  .stack-shelf:hover{transform:translateX(4px);}
-  .stack-shelf:hover .stack-count{opacity:0;}
-}
-
-@media (max-width:620px){
-  .stack-row{
-    grid-template-columns:1fr;
-    gap:12px;
-  }
-  .stack-label{padding-left:4px;}
-  .stack-link{
-    grid-column:1;
-    padding-left:0;
-    height:28px;
-  }
-  .stack-link::after{left:50%;}
-  .stack-shelf{padding:22px;}
-  .stack-count{display:none;}
+@media(max-width:950px){.bednear-grid{grid-template-columns:1fr;gap:60px}}
+.bednear-brandline{display:flex;align-items:center;gap:12px;margin:-8px 0 26px;
+  font-family:var(--mono);font-size:12px;letter-spacing:.22em;color:var(--bone)}
+.bednear-symbol{width:34px;height:34px;border-radius:10px;background:var(--gold);
+  color:var(--ink);display:grid;place-items:center;font-family:var(--serif);font-size:25px;
+  letter-spacing:0}
+.launch-pill{margin-left:6px;border:1px solid var(--line-strong);border-radius:999px;
+  padding:7px 10px;color:var(--gold);font-size:9px;letter-spacing:.12em;white-space:nowrap}
+.launch-pill i{display:inline-block;width:6px;height:6px;border-radius:50%;
+  background:#d9b66f;margin:0 7px 1px 0;box-shadow:0 0 10px rgba(212,177,112,.8)}
+.bednear-copy h2{font-size:clamp(38px,5vw,68px);line-height:1.02;
+  letter-spacing:-.04em;font-weight:400;margin-bottom:24px}
+.bednear-copy h2 em,.bednear-owner-strip h3 em{font-family:var(--serif);
+  font-style:italic;color:var(--gold)}
+.bednear-lede{max-width:560px;color:var(--bone-dim);font-size:16px;line-height:1.75;margin-bottom:30px}
+.bednear-benefits{display:grid;gap:0;border-top:1px solid var(--line);max-width:590px}
+.bednear-benefits>div{display:grid;grid-template-columns:42px 1fr;gap:14px;
+  padding:16px 0;border-bottom:1px solid var(--line)}
+.benefit-index{font-family:var(--mono);font-size:10px;color:var(--gold);padding-top:4px}
+.bednear-benefits strong{display:block;color:var(--bone);font-size:14px;font-weight:500;margin-bottom:4px}
+.bednear-benefits small{display:block;color:var(--bone-dim);font-size:13px;line-height:1.55}
+.bednear-actions{display:flex;align-items:center;gap:18px;flex-wrap:wrap;margin-top:30px}
+.bednear-note{font-size:11px;color:var(--bone-faint)}
+.bednear-visual{position:relative;min-width:0;padding:25px 10px}
+.bednear-window{position:relative;z-index:2;max-width:560px;margin:auto;
+  background:#f5f2eb;border:1px solid rgba(212,177,112,.28);border-radius:18px;
+  overflow:hidden;box-shadow:0 35px 100px rgba(0,0,0,.45);transform:rotate(1deg)}
+.bednear-window-top{height:48px;padding:0 18px;display:flex;align-items:center;gap:14px;
+  background:#171611;color:#bcb6a8;font-family:var(--mono);font-size:9px;letter-spacing:.13em}
+.window-dots{display:flex;gap:5px}.window-dots i{width:6px;height:6px;border-radius:50%;background:#827968}
+.window-dots i:first-child{background:#c7a76d}
+.window-live{margin-left:auto;color:#d4b170;font-size:8px}
+.bednear-screen{padding:28px 28px 18px;color:#26241e}
+.screen-greeting>span{font-family:var(--mono);font-size:8px;letter-spacing:.18em;color:#8b7957}
+.screen-greeting h3{font-size:clamp(25px,3vw,37px);font-weight:500;line-height:1.05;
+  letter-spacing:-.04em;margin:12px 0 20px;color:#24221d}
+.screen-greeting h3 em{font-family:var(--serif);font-weight:400;color:#a17c3e}
+.mock-search{display:flex;align-items:center;gap:12px;padding:13px 14px;
+  border:1px solid #ded8ca;border-radius:10px;background:#fff}
+.mock-pin{font-size:22px;color:#a17c3e}
+.mock-search div{display:grid;gap:3px;flex:1}
+.mock-search small{font-family:var(--mono);font-size:7px;letter-spacing:.14em;color:#9a907d}
+.mock-search strong{font-size:11px;font-weight:500;color:#36332c}
+.mock-search-icon{font-size:22px;color:#a17c3e}
+.mock-filter-row{display:flex;gap:7px;flex-wrap:wrap;margin:12px 0 22px}
+.mock-filter-row span{font-size:8px;color:#6d675b;border:1px solid #e1dbcf;
+  border-radius:999px;padding:6px 9px;background:#fbfaf7}
+.mock-results-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+.mock-results-head strong{font-size:12px;color:#302d26}
+.mock-results-head span{font-size:8px;color:#948a78}
+.mock-property{display:grid;grid-template-columns:100px 1fr;gap:12px;padding:10px;
+  background:#fff;border:1px solid #e9e4d9;border-radius:10px;margin-bottom:9px}
+.mock-property-image{min-height:96px;border-radius:7px;display:grid;place-items:center;
+  overflow:hidden;position:relative}
+.mock-property-image span{font-family:var(--serif);font-size:30px;color:rgba(255,255,255,.85);
+  border:1px solid rgba(255,255,255,.5);border-radius:50%;width:48px;height:48px;
+  display:grid;place-items:center}
+.mock-image-one{background:linear-gradient(145deg,#8b9a88,#d0b99a 55%,#746b5b)}
+.mock-image-two{background:linear-gradient(145deg,#7c8e9b,#c7b8a0 55%,#9b8069)}
+.mock-property-copy{display:flex;flex-direction:column;justify-content:center;min-width:0}
+.mock-property-copy>small{font-family:var(--mono);font-size:7px;letter-spacing:.12em;color:#a17c3e;margin-bottom:5px}
+.mock-property-copy>strong{font-size:10px;color:#37332b;font-weight:600;line-height:1.35}
+.mock-property-copy>span{font-size:8px;color:#8b8375;margin-top:4px}
+.mock-property-meta{display:flex;justify-content:space-between;gap:8px;margin-top:9px;
+  padding-top:7px;border-top:1px solid #eee9df}
+.mock-property-meta b{font-size:8px;color:#6b624f;font-weight:500}
+.mock-property-meta i{font-size:8px;color:#9b7538;font-style:normal}
+.mock-screen-footer{display:flex;justify-content:space-between;padding-top:10px;
+  font-family:var(--mono);font-size:7px;letter-spacing:.15em;color:#8c806b}
+.bednear-orbit{position:absolute;border:1px solid rgba(212,177,112,.18);border-radius:50%;
+  pointer-events:none;z-index:1}
+.orbit-one{width:620px;height:620px;right:-12%;top:-10%}
+.orbit-two{width:480px;height:480px;right:0;top:2%;border-style:dashed;opacity:.5}
+.bednear-owner-strip{display:grid;grid-template-columns:1fr 1.1fr auto;gap:42px;
+  align-items:center;margin-top:110px;padding:38px 0;border-top:1px solid var(--line);
+  border-bottom:1px solid var(--line)}
+.owner-eyebrow{font-family:var(--mono);font-size:9px;letter-spacing:.16em;
+  text-transform:uppercase;color:var(--gold)}
+.bednear-owner-strip h3{font-size:clamp(25px,3vw,38px);font-weight:400;line-height:1.08;margin-top:12px}
+.bednear-owner-strip p{font-size:14px;line-height:1.7;color:var(--bone-dim);max-width:490px}
+.owner-link{font-family:var(--mono);font-size:10px;letter-spacing:.12em;color:var(--gold);white-space:nowrap}
+.owner-link span{font-size:16px;margin-left:7px;transition:transform .3s}
+.owner-link:hover span{display:inline-block;transform:translate(3px,-3px)}
+.bednear-disclaimer{margin-top:18px;color:var(--bone-faint);font-size:11px;line-height:1.6}
+@media(max-width:900px){.bednear-owner-strip{grid-template-columns:1fr;gap:20px;margin-top:75px}}
+@media(max-width:560px){
+  .bednear-screen{padding:20px 14px 14px}
+  .bednear-window-top{padding:0 12px;font-size:8px;gap:8px}
+  .mock-property{grid-template-columns:78px 1fr;gap:9px;padding:8px}
+  .mock-property-image{min-height:82px}
+  .mock-results-head span{display:none}
+  .bednear-brandline{flex-wrap:wrap}
+  .bednear-visual{padding:10px 0}
 }
 
 /* ============ PROCESS ============ */
@@ -1120,7 +942,7 @@ footer{
   <a href="#about" data-rail="about">02 · About</a>
   <a href="#services" data-rail="services">03 · Services</a>
   <a href="#work" data-rail="work">04 · Work</a>
-  <a href="#technologies" data-rail="technologies">05 · Stack</a>
+  <a href="#bednear" data-rail="bednear">05 · BedNear</a>
   <a href="#contact" data-rail="contact">06 · Contact</a>
 </aside>
 
@@ -1134,7 +956,7 @@ footer{
       <a href="#about">About</a>
       <a href="#services">Services</a>
       <a href="#work">Work</a>
-      <a href="#technologies">Stack</a>
+      <a href="#bednear">BedNear</a>
       <a href="#contact" class="nav-cta">Start a Project <span class="arrow">→</span></a>
     </nav>
     <button class="menu-btn" id="menuBtn" aria-label="Menu">MENU</button>
@@ -1148,7 +970,7 @@ footer{
   <div class="hero-grid"></div>
   <div class="hero-glow"></div>
   <div class="wrap hero-inner">
-    <div class="hero-eyebrow">Bengaluru · Software Engineering Studio</div>
+    <div class="hero-eyebrow">Bengaluru · Software & Product Company</div>
 
     <h1 class="hero-title">
       <span class="line"><span>Build<span class="dot">.</span></span></span>
@@ -1195,40 +1017,35 @@ footer{
       <div class="reveal">
         <div class="sec-label">01 — Who We Are</div>
         <p class="intro-quote">
-          A software studio built on <span class="hl">clarity</span>,
+          A software company built on <span class="hl">clarity</span>,
           craft, and a genuine obsession with <span class="hl">shipping things that work.</span>
         </p>
       </div>
       <div class="intro-body reveal" data-delay="2">
         <p>
-          Mavionix Technologies is a software engineering studio based in Bengaluru, India.
-          We partner with founders and teams to design, build and maintain products across
+          Mavionix Tech Private Limited is a software and product company based in Bengaluru, India.
+          We build our own digital products and partner with businesses to design, develop and maintain solutions across
           web, mobile, cloud, APIs, healthcare and AI.
         </p>
         <p>
           We believe great software comes from understanding the business first —
-          then choosing the right technology, not the loudest one. Every engagement
-          is a long-term partnership, not a transaction.
+          then choosing the right technology, not the loudest one. We value clear communication, thoughtful engineering and long-term product ownership.
         </p>
       </div>
     </div>
 
-    <div class="stats-row">
+    <div class="stats-row company-principles">
       <div class="stat-item reveal">
-        <div class="num" data-count="2">0<sup>+</sup></div>
-        <div class="lbl">Years of<br>engineering craft</div>
+        <div class="num">01<sup> /</sup></div>
+        <div class="lbl">Product-first<br>thinking</div>
       </div>
       <div class="stat-item reveal" data-delay="1">
-        <div class="num">Full<sup>Stack</sup></div>
-        <div class="lbl">Web · Mobile<br>Cloud · API</div>
+        <div class="num">02<sup> /</sup></div>
+        <div class="lbl">End-to-end<br>engineering</div>
       </div>
       <div class="stat-item reveal" data-delay="2">
-        <div class="num">AI<sup>+</sup></div>
-        <div class="lbl">Intelligent<br>workflows</div>
-      </div>
-      <div class="stat-item reveal" data-delay="3">
-        <div class="num">100<sup>%</sup></div>
-        <div class="lbl">Long-term<br>partnership</div>
+        <div class="num">03<sup> /</sup></div>
+        <div class="lbl">Long-term<br>ownership</div>
       </div>
     </div>
   </div>
@@ -1253,7 +1070,6 @@ footer{
         <div>
           <h3 class="bento-title">Web Development</h3>
           <p class="bento-desc">Responsive sites, SaaS platforms, dashboards and business applications designed for performance and long-term maintainability.</p>
-          <div class="bento-tags"><span>React</span><span>Node.js</span><span>REST APIs</span></div>
         </div>
       </article>
 
@@ -1263,7 +1079,6 @@ footer{
         <div>
           <h3 class="bento-title">Mobile Development</h3>
           <p class="bento-desc">Modern Android and cross-platform apps with reliable backend integration.</p>
-          <div class="bento-tags"><span>Flutter</span><span>React Native</span><span>Android</span></div>
         </div>
       </article>
 
@@ -1273,7 +1088,6 @@ footer{
         <div>
           <h3 class="bento-title">Cloud & DevOps</h3>
           <p class="bento-desc">Production infrastructure, deployments, monitoring and support.</p>
-          <div class="bento-tags"><span>AWS</span><span>Linux</span></div>
         </div>
       </article>
 
@@ -1283,7 +1097,6 @@ footer{
         <div>
           <h3 class="bento-title">AI Solutions</h3>
           <p class="bento-desc">AI-powered assistants, automation and intelligent workflows that make applications genuinely smarter.</p>
-          <div class="bento-tags"><span>OpenAI</span><span>Python</span><span>LangChain</span></div>
         </div>
       </article>
 
@@ -1293,7 +1106,6 @@ footer{
         <div>
           <h3 class="bento-title">API & Integrations</h3>
           <p class="bento-desc">Secure REST APIs and third-party integrations connecting apps, services and data.</p>
-          <div class="bento-tags"><span>FastAPI</span><span>Webhooks</span></div>
         </div>
       </article>
 
@@ -1303,63 +1115,35 @@ footer{
         <div>
           <h3 class="bento-title">Healthcare Software</h3>
           <p class="bento-desc">Clinical applications, ECG workflows, patient systems and healthcare integrations.</p>
-          <div class="bento-tags"><span>ECG</span><span>DICOM</span></div>
         </div>
       </article>
     </div>
   </div>
 </section>
 
-<!-- ============ MARQUEE 2 ============ -->
-<div class="marquee reverse" aria-hidden="true">
-  <div class="marquee-track">
-    <div class="marquee-item">React</div>
-    <div class="marquee-item">Node.js</div>
-    <div class="marquee-item">Python</div>
-    <div class="marquee-item">AWS</div>
-    <div class="marquee-item">Flutter</div>
-    <div class="marquee-item">React Native</div>
-    <div class="marquee-item">Android</div>
-    <div class="marquee-item">PostgreSQL</div>
-    <div class="marquee-item">MongoDB</div>
-    <div class="marquee-item">FastAPI</div>
-    <div class="marquee-item">React</div>
-    <div class="marquee-item">Node.js</div>
-    <div class="marquee-item">Python</div>
-    <div class="marquee-item">AWS</div>
-    <div class="marquee-item">Flutter</div>
-    <div class="marquee-item">React Native</div>
-    <div class="marquee-item">Android</div>
-    <div class="marquee-item">PostgreSQL</div>
-    <div class="marquee-item">MongoDB</div>
-    <div class="marquee-item">FastAPI</div>
-  </div>
-</div>
-
 <!-- ============ WORK (horizontal) ============ -->
 <section class="work-section" id="work">
   <div class="work-sticky">
     <div class="work-head">
       <div>
-        <div class="sec-label">03 — Selected Work</div>
-        <h2>Products, platforms and <em>client solutions.</em></h2>
+        <div class="sec-label">03 — Selected Products & Work</div>
+        <h2>Products built with purpose.<br><em>Experiences made useful.</em></h2>
       </div>
-      <div class="work-counter"><b id="workIdx">01</b> / 06</div>
+      <div class="work-counter"><b id="workIdx">01</b> / 03</div>
     </div>
 
     <div class="work-track" id="workTrack">
-
-      <article class="work-card">
+      <article class="work-card bednear-work-card">
         <div class="work-card-top">
           <span class="work-card-idx">/ 01</span>
-          <span class="work-card-tag">Our Product</span>
+          <span class="work-card-tag">Our Product · Launching Soon</span>
         </div>
         <div>
-          <h3>Pingo<br><em>SMS API</em></h3>
-          <p>A SaaS SMS platform letting businesses connect applications to messaging through a clean, developer-friendly API.</p>
+          <h3>BedNear<br><em>Find PG Near You</em></h3>
+          <p>A location-first accommodation discovery platform helping students and working professionals find, compare and enquire about PGs near their college, workplace or preferred neighbourhood.</p>
         </div>
         <div class="work-card-foot">
-          <span>API · SaaS</span>
+          <span>Accommodation · Marketplace</span>
           <span class="arrow">↗</span>
         </div>
       </article>
@@ -1367,14 +1151,14 @@ footer{
       <article class="work-card">
         <div class="work-card-top">
           <span class="work-card-idx">/ 02</span>
-          <span class="work-card-tag">Client</span>
+          <span class="work-card-tag">Client Project</span>
         </div>
         <div>
           <h3>Sri G Vedic<br><em>Astro Pandit</em></h3>
-          <p>Full lifecycle development and maintenance across Android and web for a live astrology consultation platform.</p>
+          <p>Development and ongoing improvement of an astrology consultation experience across mobile and web, designed to connect users with pandits and services.</p>
         </div>
         <div class="work-card-foot">
-          <span>Android · Web</span>
+          <span>Mobile · Web</span>
           <span class="arrow">↗</span>
         </div>
       </article>
@@ -1382,235 +1166,137 @@ footer{
       <article class="work-card">
         <div class="work-card-top">
           <span class="work-card-idx">/ 03</span>
-          <span class="work-card-tag">Client</span>
+          <span class="work-card-tag">Client Project</span>
         </div>
         <div>
           <h3>Sri G Vedic<br><em>Astro User</em></h3>
-          <p>Cross-platform application ecosystem with ongoing feature delivery and production support.</p>
+          <p>A companion digital experience within the Sri G Vedic ecosystem, supporting user access to astrology-related services and ongoing product improvements.</p>
         </div>
         <div class="work-card-foot">
-          <span>Android · Web</span>
+          <span>Mobile · Web</span>
           <span class="arrow">↗</span>
         </div>
       </article>
-
-      <article class="work-card">
-        <div class="work-card-top">
-          <span class="work-card-idx">/ 04</span>
-          <span class="work-card-tag">Project</span>
-        </div>
-        <div>
-          <h3>Cardless<br><em>ATM</em></h3>
-          <p>Biometric authentication concept using machine learning and facial recognition for secure cardless transactions.</p>
-        </div>
-        <div class="work-card-foot">
-          <span>AI · ML · Security</span>
-          <span class="arrow">↗</span>
-        </div>
-      </article>
-
-      <article class="work-card">
-        <div class="work-card-top">
-          <span class="work-card-idx">/ 05</span>
-          <span class="work-card-tag">Experience</span>
-        </div>
-        <div>
-          <h3>Healthcare<br><em>Platforms</em></h3>
-          <p>Clinical software experience spanning ECG, patient workflows, integrations and production-grade systems.</p>
-        </div>
-        <div class="work-card-foot">
-          <span>Health · Cloud</span>
-          <span class="arrow">↗</span>
-        </div>
-      </article>
-
-      <article class="work-card">
-        <div class="work-card-top">
-          <span class="work-card-idx">/ 06</span>
-          <span class="work-card-tag">Project</span>
-        </div>
-        <div>
-          <h3>AI &<br><em>E-Learning</em></h3>
-          <p>Accessible learning and medical assistance platform with interactive modules, sign-language support and scheduling.</p>
-        </div>
-        <div class="work-card-foot">
-          <span>AI · Accessibility</span>
-          <span class="arrow">↗</span>
-        </div>
-      </article>
-
     </div>
   </div>
 </section>
 
-<!-- ============ PINGO ============ -->
-<section class="pingo" id="pingo">
+<!-- ============ BEDNEAR FEATURED PRODUCT ============ -->
+<section class="bednear" id="bednear">
   <div class="wrap">
-    <div class="pingo-grid">
-      <div class="pingo-copy reveal">
-        <div class="sec-label">Featured Product</div>
-        <h2>One API call. <em>One message. Delivered.</em></h2>
-        <p>
-          Pingo lets your application send customer messages through a single,
-          predictable endpoint. You send the recipient and the message — we handle delivery,
-          sender IDs and scaling.
+    <div class="bednear-grid">
+      <div class="bednear-copy reveal">
+        <div class="sec-label">Our Product · In Development</div>
+        <div class="bednear-brandline">
+          <span class="bednear-symbol">B</span>
+          <span>BEDNEAR</span>
+          <span class="launch-pill"><i></i> LAUNCHING SOON</span>
+        </div>
+        <h2>Find a place<br>that feels <em>closer to life.</em></h2>
+        <p class="bednear-lede">
+          Finding a PG should feel simpler. BedNear is being built to help students
+          and working professionals discover suitable Paying Guest accommodation
+          near the places that matter — their college, workplace or preferred
+          neighbourhood.
         </p>
-        <div class="pingo-points">
-          <div>Developer-friendly API</div>
-          <div>Scalable architecture</div>
-          <div>Sender ID support</div>
-          <div>Integration-ready</div>
+
+        <div class="bednear-benefits">
+          <div>
+            <span class="benefit-index">01</span>
+            <div><strong>Search around your destination</strong><small>Explore by city, locality, landmark, college or workplace.</small></div>
+          </div>
+          <div>
+            <span class="benefit-index">02</span>
+            <div><strong>Compare what matters</strong><small>Review rent, deposit, sharing options, facilities, food and property details.</small></div>
+          </div>
+          <div>
+            <span class="benefit-index">03</span>
+            <div><strong>Understand the location</strong><small>See distance and route context where reliable location data is available.</small></div>
+          </div>
+          <div>
+            <span class="benefit-index">04</span>
+            <div><strong>Connect with PG owners</strong><small>View property photos, check recently updated availability information and send an enquiry.</small></div>
+          </div>
+        </div>
+
+        <div class="bednear-actions">
+          <a href="#contact" class="btn btn-primary">Partner with BedNear <span class="arrow">→</span></a>
+          <span class="bednear-note">For students, professionals and PG owners</span>
         </div>
       </div>
 
-      <div class="api-card reveal" data-delay="2">
-        <div class="api-head">
-          <span></span><span></span><span></span>
-          <span class="path">POST /api/v1/sms/send</span>
+      <div class="bednear-visual reveal" data-delay="2" aria-label="Illustrative preview of the BedNear PG discovery experience">
+        <div class="bednear-window">
+          <div class="bednear-window-top">
+            <div class="window-dots"><i></i><i></i><i></i></div>
+            <span>BEDNEAR / DISCOVER</span>
+            <span class="window-live">PRODUCT PREVIEW</span>
+          </div>
+          <div class="bednear-screen">
+            <div class="screen-greeting">
+              <span>YOUR NEXT PLACE STARTS HERE</span>
+              <h3>Find a PG near<br><em>where you need to be.</em></h3>
+            </div>
+            <div class="mock-search">
+              <span class="mock-pin">⌖</span>
+              <div><small>SEARCH DESTINATION</small><strong>College, office or locality</strong></div>
+              <span class="mock-search-icon">⌕</span>
+            </div>
+            <div class="mock-filter-row">
+              <span>Budget</span><span>Sharing</span><span>Facilities</span><span>More filters</span>
+            </div>
+            <div class="mock-results-head">
+              <strong>Explore stays</strong><span>Designed for easier discovery</span>
+            </div>
+            <div class="mock-property">
+              <div class="mock-property-image mock-image-one"><span>PG</span></div>
+              <div class="mock-property-copy">
+                <small>ILLUSTRATIVE LISTING</small>
+                <strong>Comfortable stay, closer to you</strong>
+                <span>Locality · Room options</span>
+                <div class="mock-property-meta"><b>Compare rent</b><i>View details ↗</i></div>
+              </div>
+            </div>
+            <div class="mock-property">
+              <div class="mock-property-image mock-image-two"><span>PG</span></div>
+              <div class="mock-property-copy">
+                <small>ILLUSTRATIVE LISTING</small>
+                <strong>A place that fits your routine</strong>
+                <span>Facilities · Availability details</span>
+                <div class="mock-property-meta"><b>Explore facilities</b><i>View details ↗</i></div>
+              </div>
+            </div>
+            <div class="mock-screen-footer"><span>BEDNEAR</span><span>FIND · COMPARE · CONNECT</span></div>
+          </div>
         </div>
-        <div class="api-body">
-          <span class="method">POST</span> <span class="url">/api/v1/sms/send</span><br><br>
-          {<br>
-          &nbsp;&nbsp;<span class="key">"to"</span>: <span class="str">"+91XXXXXXXXXX"</span>,<br>
-          &nbsp;&nbsp;<span class="key">"message"</span>: <span class="str">"Your message here"</span>,<br>
-          &nbsp;&nbsp;<span class="key">"sender"</span>: <span class="str">"YOURNAME"</span><br>
-          }
-        </div>
+        <div class="bednear-orbit orbit-one"></div>
+        <div class="bednear-orbit orbit-two"></div>
       </div>
     </div>
-  </div>
-</section>
 
-<!-- ============ TECH STACK (layered architecture) ============ -->
-<!-- ============ TECH STACK (layered architecture) ============ -->
-<section id="technologies">
-  <div class="wrap">
-    <div class="sec-label reveal">04 — Our Stack</div>
-    <h2 class="sec-title reveal" data-delay="1">
-      A modern stack for <em>production software.</em>
-    </h2>
-    <p class="sec-desc reveal" data-delay="2">
-      We choose technologies based on the product's requirements, scalability,
-      maintainability and deployment environment.
+    <div class="bednear-owner-strip">
+      <div>
+        <span class="owner-eyebrow">A better digital presence for PG owners</span>
+        <h3>Your property deserves<br><em>to be discovered.</em></h3>
+      </div>
+      <p>
+        BedNear is also being designed for PG owners and managers to showcase
+        properties, maintain room and vacancy information, share photos and
+        manage incoming enquiries from one place.
+      </p>
+      <a href="#contact" class="owner-link">Talk to our team <span>↗</span></a>
+    </div>
+    <p class="bednear-disclaimer">
+      BedNear is currently in development. Features and availability may evolve before public launch.
+      Listings, vacancy and room allocation will be subject to owner confirmation.
     </p>
-
-    <div class="stack-wrap">
-
-      <!-- Layer 01 — Frontend -->
-      <div class="stack-row reveal">
-        <div class="stack-label">
-          <span class="idx">/ 01</span>
-          <b>Frontend</b>
-        </div>
-        <div class="stack-shelf" data-glow>
-          <span class="stack-chip">React</span>
-          <span class="stack-chip">Angular</span>
-          <span class="stack-chip">HTML</span>
-          <span class="stack-chip">CSS</span>
-          <span class="stack-chip">JavaScript</span>
-          <span class="stack-chip">Responsive UI</span>
-          <span class="stack-count">06</span>
-        </div>
-      </div>
-
-      <div class="stack-link" aria-hidden="true"></div>
-
-      <!-- Layer 02 — Mobile -->
-      <div class="stack-row reveal" data-delay="1">
-        <div class="stack-label">
-          <span class="idx">/ 02</span>
-          <b>Mobile</b>
-        </div>
-        <div class="stack-shelf" data-glow>
-          <span class="stack-chip">Flutter</span>
-          <span class="stack-chip">React Native</span>
-          <span class="stack-chip">Android</span>
-          <span class="stack-chip">Kotlin</span>
-          <span class="stack-chip">Java</span>
-          <span class="stack-count">05</span>
-        </div>
-      </div>
-
-      <div class="stack-link" aria-hidden="true"></div>
-
-      <!-- Layer 03 — Backend -->
-      <div class="stack-row reveal" data-delay="2">
-        <div class="stack-label">
-          <span class="idx">/ 03</span>
-          <b>Backend</b>
-        </div>
-        <div class="stack-shelf" data-glow>
-          <span class="stack-chip">Node.js</span>
-          <span class="stack-chip">Express</span>
-          <span class="stack-chip">Python</span>
-          <span class="stack-chip">FastAPI</span>
-          <span class="stack-chip">REST APIs</span>
-          <span class="stack-count">05</span>
-        </div>
-      </div>
-
-      <div class="stack-link" aria-hidden="true"></div>
-
-      <!-- Layer 04 — Data -->
-      <div class="stack-row reveal" data-delay="3">
-        <div class="stack-label">
-          <span class="idx">/ 04</span>
-          <b>Data</b>
-        </div>
-        <div class="stack-shelf" data-glow>
-          <span class="stack-chip">MySQL</span>
-          <span class="stack-chip">PostgreSQL</span>
-          <span class="stack-chip">MongoDB</span>
-          <span class="stack-chip">Integrations</span>
-          <span class="stack-count">04</span>
-        </div>
-      </div>
-
-      <div class="stack-link" aria-hidden="true"></div>
-
-      <!-- Layer 05 — AI & ML -->
-      <div class="stack-row reveal" data-delay="4">
-        <div class="stack-label">
-          <span class="idx">/ 05</span>
-          <b>AI &amp; ML</b>
-        </div>
-        <div class="stack-shelf" data-glow>
-          <span class="stack-chip">OpenAI</span>
-          <span class="stack-chip">LangChain</span>
-          <span class="stack-chip">Python</span>
-          <span class="stack-chip">TensorFlow</span>
-          <span class="stack-chip">RAG Pipelines</span>
-          <span class="stack-chip">Vector DBs</span>
-          <span class="stack-count">06</span>
-        </div>
-      </div>
-
-      <div class="stack-link" aria-hidden="true"></div>
-
-      <!-- Layer 06 — Cloud -->
-      <div class="stack-row reveal" data-delay="5">
-        <div class="stack-label">
-          <span class="idx">/ 06</span>
-          <b>Cloud</b>
-        </div>
-        <div class="stack-shelf" data-glow>
-          <span class="stack-chip">AWS</span>
-          <span class="stack-chip">Linux</span>
-          <span class="stack-chip">Nginx</span>
-          <span class="stack-chip">CI / CD</span>
-          <span class="stack-chip">PM2</span>
-          <span class="stack-count">05</span>
-        </div>
-      </div>
-
-    </div>
   </div>
 </section>
 
 <!-- ============ PROCESS ============ -->
 <section>
   <div class="wrap">
-    <div class="sec-label reveal">05 — Process</div>
+    <div class="sec-label reveal">04 — Process</div>
     <h2 class="sec-title reveal" data-delay="1">
       From idea to <em>production.</em>
     </h2>
@@ -1652,9 +1338,9 @@ footer{
 <!-- ============ CUSTOMERS ============ -->
 <section>
   <div class="wrap">
-    <div class="sec-label reveal" style="justify-content:center;display:flex">Trusted Customers</div>
+    <div class="sec-label reveal" style="justify-content:center;display:flex">Selected Collaboration</div>
     <h2 class="sec-title reveal" data-delay="1" style="text-align:center;margin:0 auto 80px">
-      Building <em>meaningful partnerships.</em>
+      Good work is built through <em>good partnerships.</em>
     </h2>
 
     <div class="cust-wrap">
@@ -1662,11 +1348,6 @@ footer{
         <div class="cust-mark">SG</div>
         <div class="cust-name">Sri G Vedic</div>
         <div class="cust-tag">Trusted Customer</div>
-      </a>
-      <a href="#contact" class="cust-card reveal" data-delay="1">
-        <div class="cust-mark">+</div>
-        <div class="cust-name">Your Company</div>
-        <div class="cust-tag">Let's Build Together</div>
       </a>
     </div>
   </div>
@@ -1681,7 +1362,7 @@ footer{
       </h2>
       <p class="contact-lede reveal" data-delay="2">
         Tell us what you're building, what needs improvement, or what you want
-        to automate. We'll get back within a day.
+        to automate. Share a little about your idea and our team will get back to you.
       </p>
     </div>
 
@@ -1756,9 +1437,9 @@ footer{
   <div class="wrap">
     <div class="foot-top">
       <div>
-        <div class="foot-brand">Mavionix Technologies</div>
+        <div class="foot-brand">Mavionix Tech Private Limited</div>
         <p class="foot-desc">
-          Web, mobile, cloud, API and AI engineering for modern businesses.
+          A software and product company building useful digital experiences for modern businesses.
         </p>
       </div>
       <div class="foot-col">
@@ -1766,7 +1447,7 @@ footer{
         <a href="#about">About</a>
         <a href="#services">Services</a>
         <a href="#work">Our Work</a>
-        <a href="#technologies">Stack</a>
+        <a href="#bednear">BedNear</a>
       </div>
       <div class="foot-col">
         <h4>Contact</h4>
@@ -1776,8 +1457,8 @@ footer{
       </div>
     </div>
     <div class="foot-bottom">
-      <span>© <span id="year"></span> Mavionix Technologies — All rights reserved.</span>
-      <em>Building innovative solutions for a better tomorrow.</em>
+      <span>© <span id="year"></span> Mavionix Tech Private Limited — All rights reserved.</span>
+      <em>Building useful products. Engineering what matters.</em>
     </div>
   </div>
 </footer>
@@ -1808,7 +1489,7 @@ footer{
   }
   loop();
 
-  document.querySelectorAll('a, button, input, textarea, select, .bento-item, .work-card, .cust-card, .stack-shelf, .stack-chip').forEach(el=>{
+  document.querySelectorAll('a, button, input, textarea, select, .bento-item, .work-card, .cust-card').forEach(el=>{
     el.addEventListener('mouseenter', ()=>ring.classList.add('hover'));
     el.addEventListener('mouseleave', ()=>ring.classList.remove('hover'));
   });
@@ -1823,14 +1504,6 @@ document.querySelectorAll('.bento-item').forEach(item=>{
   });
 });
 
-/* ============ STACK SHELF CURSOR GLOW ============ */
-document.querySelectorAll('[data-glow]').forEach(shelf => {
-  shelf.addEventListener('mousemove', e => {
-    const r = shelf.getBoundingClientRect();
-    shelf.style.setProperty('--mx', ((e.clientX - r.left) / r.width * 100) + '%');
-    shelf.style.setProperty('--my', ((e.clientY - r.top) / r.height * 100) + '%');
-  });
-});
 
 /* ============ NAV SCROLL ============ */
 const nav = document.getElementById('nav');
@@ -1890,7 +1563,7 @@ const cio = new IntersectionObserver((entries)=>{
 counters.forEach(el=>cio.observe(el));
 
 /* ============ SIDE RAIL ACTIVE ============ */
-const sections = ['home','about','services','work','technologies','contact'];
+const sections = ['home','about','services','work','bednear','contact'];
 const railLinks = document.querySelectorAll('.rail a');
 const railIO = new IntersectionObserver((entries)=>{
   entries.forEach(e=>{
