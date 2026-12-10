@@ -1,0 +1,55 @@
+/* Mavionix new colour themes. Put <link rel="stylesheet" href="mavionix-theme.css"> AFTER your </style> tag.
+   Switch theme with <html lang="en" data-theme="aurora|light|emerald"> (default = aurora). */
+:root,html[data-theme="aurora"]{
+  --ink:#070b17;--ink-2:#0d1326;--ink-3:#151d38;
+  --bone:#eef2ff;--bone-dim:#a3adc9;--bone-faint:#5f6a8c;
+  --gold:#7c8cff;--gold-2:#5eead4;           /* accent 1 = indigo, accent 2 = teal */
+  --acc-rgb:124,140,255;--ink-rgb:7,11,23;--card-rgb:13,19,38;
+  --line:rgba(124,140,255,.16);--line-strong:rgba(124,140,255,.45);
+  --mock-acc:#4f5bd5;--mock-top:#0d1326;
+}
+html[data-theme="light"]{
+  --ink:#f5f7fc;--ink-2:#ffffff;--ink-3:#eaeff9;
+  --bone:#0f172a;--bone-dim:#475569;--bone-faint:#8592a8;
+  --gold:#2f5bff;--gold-2:#0ea5a4;
+  --acc-rgb:47,91,255;--ink-rgb:245,247,252;--card-rgb:255,255,255;
+  --line:rgba(15,23,42,.1);--line-strong:rgba(47,91,255,.45);
+  --mock-acc:#2f5bff;--mock-top:#0f172a;
+}
+html[data-theme="emerald"]{
+  --ink:#06100d;--ink-2:#0b1a15;--ink-3:#112720;
+  --bone:#ecfdf5;--bone-dim:#9bb8ab;--bone-faint:#587367;
+  --gold:#34d399;--gold-2:#a7f3d0;
+  --acc-rgb:52,211,153;--ink-rgb:6,16,13;--card-rgb:11,26,21;
+  --line:rgba(52,211,153,.16);--line-strong:rgba(52,211,153,.45);
+  --mock-acc:#0f9f6e;--mock-top:#0b1a15;
+}
+/* replace the hard-coded gold values in your original CSS */
+.cursor-ring.hover{background:rgba(var(--acc-rgb),.1)}
+.nav.scrolled{background:rgba(var(--ink-rgb),.72)}
+.nav-links.open{background:rgba(var(--ink-rgb),.96)}
+.nav-links.open a:hover,.btn-ghost:hover,.socials a:hover{background:rgba(var(--acc-rgb),.08)}
+.bento-item::after{background:radial-gradient(circle at var(--mx,50%) var(--my,50%),rgba(var(--acc-rgb),.16),transparent 40%)}
+.process-row:hover{background:rgba(var(--acc-rgb),.05)}
+.hero-glow{background:radial-gradient(circle,rgba(var(--acc-rgb),.24) 0%,transparent 60%)}
+.hero-title em,.sec-title em,.contact-h em{background:linear-gradient(90deg,var(--gold),var(--gold-2));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;padding-right:.08em}
+.btn-primary{background:linear-gradient(90deg,var(--gold),var(--gold-2));border-color:transparent;color:#fff}
+html:not([data-theme="light"]) .btn-primary{color:#05070f}
+.btn-primary:hover{filter:brightness(1.1);background:linear-gradient(90deg,var(--gold),var(--gold-2));border-color:transparent}
+.launch-pill i{background:var(--gold);box-shadow:0 0 10px rgba(var(--acc-rgb),.8)}
+.bednear-orbit{border-color:rgba(var(--acc-rgb),.22)}
+.bednear{background:linear-gradient(180deg,var(--ink) 0%,var(--ink-2) 100%)}
+.bento-item,.work-card,.cust-card{box-shadow:0 20px 50px -30px rgba(var(--acc-rgb),.35)}
+/* BedNear mock window accents */
+.bednear-window{background:#f7f8fd}
+.bednear-window-top{background:var(--mock-top)}
+.window-live,.window-dots i:first-child{color:var(--gold);background:var(--gold)}
+.window-live{background:none}
+.screen-greeting>span,.mock-screen-footer{color:var(--mock-acc)}
+.screen-greeting h3 em,.mock-pin,.mock-search-icon,.mock-property-copy>small,.mock-property-meta i{color:var(--mock-acc)}
+.mock-image-one{background:linear-gradient(145deg,#7c8cff,#5eead4)}
+.mock-image-two{background:linear-gradient(145deg,#a78bfa,#38bdf8)}
+html[data-theme="emerald"] .mock-image-one{background:linear-gradient(145deg,#34d399,#0ea5e9)}
+html[data-theme="emerald"] .mock-image-two{background:linear-gradient(145deg,#22c55e,#a7f3d0)}
+html[data-theme="light"] .grain{opacity:.02}
+html[data-theme="light"] .nav-links a:hover{color:var(--bone)}
