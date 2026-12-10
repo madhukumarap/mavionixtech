@@ -9,12 +9,13 @@
   st.textContent =
     '#bg3d{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;opacity:.95}' +
     'main,footer{position:relative;z-index:1}' +
-    '.marquee{background:rgba(18,17,14,.62)!important;backdrop-filter:blur(6px)}' +
-    '.bednear{background:linear-gradient(180deg,rgba(10,10,8,.2),rgba(17,16,13,.7))!important}' +
-    '.contact{background:rgba(18,17,14,.8)!important;backdrop-filter:blur(6px)}' +
-    'footer{background:rgba(10,10,8,.92)!important}' +
-    '.bento-item,.work-card,.cust-card{background:rgba(18,17,14,.66)!important;backdrop-filter:blur(10px)}' +
+    '.marquee{background:rgba(var(--card-rgb),.62)!important;backdrop-filter:blur(6px)}' +
+    '.bednear{background:linear-gradient(180deg,rgba(var(--ink-rgb),.2),rgba(var(--card-rgb),.7))!important}' +
+    '.contact{background:rgba(var(--card-rgb),.8)!important;backdrop-filter:blur(6px)}' +
+    'footer{background:rgba(var(--ink-rgb),.92)!important}' +
+    '.bento-item,.work-card,.cust-card{background:rgba(var(--card-rgb),.66)!important;backdrop-filter:blur(10px)}' +
     '.hero-inner,.bento,.work-track,.cust-wrap,.bednear-visual{perspective:1100px}' +
+    '.bento-item:hover,.work-card:hover,.cust-card:hover{background:rgba(var(--acc-rgb),.12)!important}' +
     '.tilt3d{transform-style:preserve-3d;will-change:transform}' +
     '@media(max-width:900px){#bg3d{opacity:.45}}';
   document.head.appendChild(st);
@@ -53,7 +54,7 @@
     R.setPixelRatio(Math.min(devicePixelRatio, 2));
     var sc = new THREE.Scene(), cam = new THREE.PerspectiveCamera(50, 1, .1, 100);
     cam.position.z = 7;
-    var GOLD = 0xd4b170, GOLD2 = 0xebd5a4;
+    var cs = getComputedStyle(document.documentElement); var GOLD = new THREE.Color(cs.getPropertyValue('--gold').trim() || '#7c8cff'), GOLD2 = new THREE.Color(cs.getPropertyValue('--gold-2').trim() || '#5eead4');
     var wire = function (c, o) { return new THREE.MeshBasicMaterial({ color: c, wireframe: true, transparent: true, opacity: o }); };
 
     /* the "core" */
