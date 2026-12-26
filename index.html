@@ -6,13 +6,16 @@
   <title>Mavionix | Software &amp; Product Engineering in Bengaluru</title>
   <meta name="description" content="Mavionix builds web and mobile apps, cloud platforms and AI tools in Bengaluru. Explore BedNear, our work with Sri G Vedic and our engineering services.">
   <meta name="theme-color" content="#03060d">
-  <meta property="og:title" content="Mavionix — Digital products. Built to scale.">
+  <meta property="og:title" content="Mavionix — Software built for real life.">
   <meta property="og:description" content="A software and product company in Bengaluru, India. Explore the products we build for clients and for ourselves.">
   <meta property="og:type" content="website">
   <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
   <link rel="preload" href="assets/inter.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="mavionix-theme.css">
+  <link rel="preload" href="assets/fraunces.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="studio.css">
   <script defer src="mavionix.js"></script>
+  <script defer src="studio.js"></script>
 </head>
 <body>
   <svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" class="symbols" aria-hidden="true">
@@ -31,6 +34,14 @@
       <symbol id="i-pin" viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.7"/></symbol>
       <symbol id="i-close" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"/></symbol>
       <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="3"/><path d="M15 4.5A3 3 0 0 0 12.4 3H6a3 3 0 0 0-3 3v6.4A3 3 0 0 0 4.5 15"/></symbol>
+      <symbol id="i-play" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M6 4.1c0-1 1.1-1.6 2-1L21 11c.8.5.8 1.5 0 2L8 21c-.9.5-2-.1-2-1z"/></symbol>
+      <symbol id="i-pause" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14" stroke-width="3.5"/></symbol>
+      <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 21 3.3 12A5.9 5.9 0 0 1 12 4.4a5.9 5.9 0 0 1 8.7 7.6z"/></symbol>
+      <symbol id="i-check" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6" stroke-width="2.2"/></symbol>
+      <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+      <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"/></symbol>
+      <symbol id="i-bed" viewBox="0 0 24 24"><path d="M2 20V5m0 10h20v5M6 15v-5h3c1 0 2 1 2 2v3m0-6h8c2 0 3 2 3 4v2M2 18h20"/></symbol>
+      <symbol id="i-spark" viewBox="0 0 24 24"><path d="M10 4Q10 13 1 13q9 0 9 9 0-9 9-9-9 0-9-9Zm8-3q0 5-5 5 5 0 5 5 0-5 5-5-5 0-5-5Z"/></symbol>
     </defs>
   </svg>
   <a class="skip" href="#main">Skip to content</a>
@@ -42,7 +53,7 @@
         <a href="#work">Our Work</a>
         <a href="#services">Services</a>
         <a href="#about">About</a>
-        <a href="#bednear">BedNear</a>
+        <a href="#faq">FAQs</a>
       </nav>
       <div class="nav-end">
         <a class="button talk" href="#contact"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-chat"/></svg>Let’s Talk</a>
@@ -53,65 +64,68 @@
 
   <main id="main" tabindex="-1">
     <section id="home" class="hero" aria-labelledby="intro">
+      <div class="skyline" aria-hidden="true">
+        <img src="assets/bengaluru.webp" width="1672" height="941" alt="" fetchpriority="high">
+        <canvas id="lights"></canvas>
+      </div>
       <div class="shell stage">
         <div class="hero-copy">
-          <p class="eyebrow">Software &amp; Product Engineering</p>
-          <h1 id="intro">Digital products.<br><span>Built to scale.</span></h1>
-          <p class="summary">Mavionix designs and builds web and mobile apps, cloud platforms and AI tools for growing businesses.</p>
+          <p class="eyebrow">Product design &amp; engineering</p>
+          <h1 id="intro">Software built<br><em>for real life.</em></h1>
+          <p class="summary">We’re Mavionix, a Bengaluru team building web and mobile apps, cloud platforms and AI tools for growing businesses.</p>
           <div class="actions">
-            <a class="button primary" href="#contact">Start a Project</a>
-            <a class="button secondary" href="#work"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-grid"/></svg>View Our Work</a>
-          </div>
-        </div>
-        <div class="hero-art" aria-hidden="true">
-          <div class="hero-light">
-            <img src="assets/mavionix-glass.webp" alt="" width="1536" height="1024" decoding="sync" fetchpriority="high">
+            <a class="button primary" href="#planner" aria-haspopup="dialog">Start a Project</a>
+            <a class="play-link" href="#showreel" aria-haspopup="dialog"><span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-play"/></svg></span>Watch Showreel</a>
           </div>
         </div>
       </div>
       <div class="shell meta">
-        <a href="#work" class="scroll"><span class="mouse" aria-hidden="true"></span>Scroll to explore</a>
-        <div class="local"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-globe"/></svg>Bengaluru, India <span class="time" hidden><time id="clock"></time> IST</span></div>
+        <a href="#work" class="scroll"><span class="mouse" aria-hidden="true"></span>Explore our work</a>
+        <div class="local"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-globe"/></svg>Bengaluru, India <span class="time" hidden><time id="clock"></time> IST</span>
+          <button class="motion" type="button" aria-label="Pause sky animation" title="Pause sky animation" hidden><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-pause"/></svg></button>
+        </div>
       </div>
     </section>
 
-    <nav aria-label="Explore our services" class="capabilities">
-      <div class="shell">
-        <a href="#service-web"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-web"/></svg>Web Development</a>
-        <a href="#service-mobile"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-mobile"/></svg>Mobile Apps</a>
-        <a href="#service-cloud"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-cloud"/></svg>Cloud & DevOps</a>
-        <a href="#service-ai"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-ai"/></svg>AI Solutions</a>
-        <a href="#service-api"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-api"/></svg>API Integration</a>
-        <a href="#service-health"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-health"/></svg>Healthcare</a>
-      </div>
-    </nav>
-
     <section id="work" class="section shell" aria-labelledby="work-title">
-      <p class="eyebrow">Our Work</p>
-      <h2 id="work-title">Selected projects<span>.</span></h2>
-      <div class="projects">
-        <article class="project">
-          <a class="project-link" href="#bednear" aria-haspopup="dialog">
-            <div class="project-image">
-              <img loading="lazy" src="assets/bednear.webp" width="1536" height="1024" alt="BedNear concept showing a shared room in Koramangala and a location search">
-              <span>Design concept</span>
-            </div>
-            <div class="project-meta">Our product <span>In development</span></div>
-            <h3>BedNear <span class="plus"></span></h3>
-          </a>
-          <p>For students and professionals looking for a paying guest (PG) room close to college or work. Compare rent, sharing options and amenities in one place.</p>
-        </article>
-        <article class="project">
-          <a class="project-link" href="#sri-g-vedic" aria-haspopup="dialog">
-            <div class="project-image">
-              <img loading="lazy" src="assets/sri-g-vedic.webp" width="1536" height="1024" alt="Sri G Vedic concept showing consultation categories on a phone">
-              <span>Design concept</span>
-            </div>
-            <div class="project-meta">Client project <span>Web &amp; mobile</span></div>
-            <h3>Sri G Vedic <span class="plus"></span></h3>
-          </a>
-          <p>Two connected apps for astrology consultations. People can find a pandit and request a consultation, and pandits have a dedicated space to manage their services.</p>
-        </article>
+      <div class="work-head">
+        <div>
+          <p class="eyebrow">Our work</p>
+          <h2 id="work-title">Try the <em>products.</em></h2>
+        </div>
+        <div class="switcher" role="group" aria-label="Choose a project to try">
+          <button type="button" data-project="bed" aria-pressed="true"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-bed"/></svg>BedNear</button>
+          <button type="button" data-project="vedic" aria-pressed="false"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-sun"/></svg>Sri G Vedic</button>
+        </div>
+      </div>
+      <div class="showcase" data-active="bed">
+        <div class="case-content" id="case-bed">
+          <p class="overline">Our product &nbsp; / &nbsp; In development</p>
+          <h3>BedNear</h3>
+          <p>How much rent would you trade for a shorter commute? BedNear helps students and professionals find paying guest accommodation near their college or workplace.</p>
+          <p class="try-it">Try filtering rooms by rent or sharing type. Save two to compare their costs and distances.</p>
+          <div class="case-actions">
+            <a class="button secondary project-link" href="#bednear" aria-haspopup="dialog">Product details</a>
+            <a class="inline-link" href="#contact" data-service="BedNear Partnership">Partner with us</a>
+          </div>
+        </div>
+        <div class="case-content" id="case-vedic" hidden>
+          <p class="overline">Client project &nbsp; / &nbsp; Web &amp; mobile</p>
+          <h3>Sri G Vedic</h3>
+          <p>People looking for an astrology consultation can choose a topic and a time. Pandits see those requests in a companion app designed around their schedule.</p>
+          <p class="try-it">Choose a topic and time, then see how a sample request looks to a pandit.</p>
+          <div class="case-actions">
+            <a class="button secondary project-link" href="#sri-g-vedic" aria-haspopup="dialog">Project details</a>
+            <a class="inline-link" href="https://srigvedic.com/" target="_blank" rel="noopener noreferrer">Visit Sri G Vedic</a>
+          </div>
+        </div>
+        <div class="demo-stage">
+          <div class="demo-phone">
+            <div id="bed-app" class="app" aria-label="BedNear interactive concept" role="region"></div>
+            <div id="vedic-app" class="app" aria-label="Sri G Vedic interactive concept" role="region" hidden></div>
+          </div>
+          <p class="sample-caption">Interactive concept · Sample data only</p>
+        </div>
       </div>
     </section>
 
@@ -119,7 +133,7 @@
       <div class="shell split">
         <div class="section-intro">
           <p class="eyebrow">Services</p>
-          <h2 id="services-title">What we do<span>.</span></h2>
+          <h2 id="services-title">What we <em>do.</em></h2>
           <p>We build new products, improve existing systems and maintain the infrastructure behind them.</p>
           <a href="#contact" class="button secondary"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-chat"/></svg>Discuss a Project</a>
         </div>
@@ -128,6 +142,7 @@
             <summary><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-web"/></svg>Web Development<span class="plus"></span></summary>
             <div class="service-detail">
               <p>From a public website to a subscription platform, we design responsive interfaces and build the software behind them. That includes customer portals, dashboards and internal business tools.</p>
+              <ul class="toolset"><li>React</li><li>TypeScript</li><li>Node.js</li></ul>
               <a class="context-link" data-service="Web Development" href="#contact">Enquire about web development</a>
             </div>
           </details>
@@ -135,6 +150,7 @@
             <summary><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-mobile"/></svg>Mobile Apps<span class="plus"></span></summary>
             <div class="service-detail">
               <p>We build Android and cross-platform apps, connect them to your backend and help you release updates. We test the screens people use most, including sign-in, search and checkout.</p>
+              <ul class="toolset"><li>React Native</li><li>Expo</li><li>Flutter</li></ul>
               <a class="context-link" data-service="Mobile Development" href="#contact">Enquire about mobile apps</a>
             </div>
           </details>
@@ -142,6 +158,7 @@
             <summary><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-cloud"/></svg>Cloud & DevOps<span class="plus"></span></summary>
             <div class="service-detail">
               <p>We set up production environments, automate deployments and put monitoring and backups in place. When a release needs to be rolled back, your team has a plan.</p>
+              <ul class="toolset"><li>AWS</li><li>Docker</li><li>Nginx</li></ul>
               <a class="context-link" data-service="Cloud &amp; DevOps" href="#contact">Enquire about cloud &amp; DevOps</a>
             </div>
           </details>
@@ -149,6 +166,7 @@
             <summary><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-ai"/></svg>AI Solutions<span class="plus"></span></summary>
             <div class="service-detail">
               <p>We build assistants that search company documents and tools that sort incoming requests. We check their responses against real examples from your team before rollout.</p>
+              <ul class="toolset"><li>Python</li><li>FastAPI</li><li>Retrieval</li></ul>
               <a class="context-link" data-service="AI Solutions" href="#contact">Enquire about AI solutions</a>
             </div>
           </details>
@@ -156,6 +174,7 @@
             <summary><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-api"/></svg>APIs &amp; Integrations<span class="plus"></span></summary>
             <div class="service-detail">
               <p>We design REST APIs and connect existing systems to payment, messaging and other third-party services. We handle authentication, retries and errors across those connections.</p>
+              <ul class="toolset"><li>REST</li><li>WebSockets</li><li>MySQL</li></ul>
               <a class="context-link" data-service="API &amp; Integrations" href="#contact">Enquire about API integration</a>
             </div>
           </details>
@@ -163,6 +182,7 @@
             <summary><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-health"/></svg>Healthcare Software<span class="plus"></span></summary>
             <div class="service-detail">
               <p>We develop clinical applications and patient systems, including ECG workflows that take a study from upload through specialist review to a report.</p>
+              <ul class="toolset"><li>ECG</li><li>DICOM</li><li>Reporting</li></ul>
               <a class="context-link" data-service="Healthcare Software" href="#contact">Enquire about healthcare software</a>
             </div>
           </details>
@@ -175,7 +195,7 @@
         <div class="split about-content">
           <div>
             <p class="eyebrow">About Mavionix</p>
-            <h2 id="about-title">Based in <br><span class="gradient">Bengaluru.</span></h2>
+            <h2 id="about-title">Based in <br><em>Bengaluru.</em></h2>
           </div>
           <div class="about-copy">
             <p>Mavionix Tech Private Limited builds software for clients and develops products of its own, including BedNear.</p>
@@ -193,12 +213,45 @@
       </div>
     </section>
 
+    <section id="faq" class="section rule" aria-labelledby="faq-title">
+      <div class="shell split">
+        <div class="section-intro">
+          <p class="eyebrow">FAQs</p>
+          <h2 id="faq-title">Before we <em>start.</em></h2>
+          <p>Tell us what you have in mind. We’ll help you decide what belongs in the first release.</p>
+          <a class="button secondary" href="#planner" aria-haspopup="dialog">Plan your project</a>
+        </div>
+        <div class="service-list faq-list">
+          <details name="faq">
+            <summary>Can we start with just an idea?<span class="plus"></span></summary>
+            <div class="service-detail"><p>Yes. Describe who would use the product, the task they need to finish and how they do it today. We can work from a sketch, a spreadsheet or an example of the current process.</p></div>
+          </details>
+          <details name="faq">
+            <summary>How do you estimate cost and timeline?<span class="plus"></span></summary>
+            <div class="service-detail"><p>We look at the screens, integrations, data and platforms involved. We then separate the essentials for launch from features that can wait. Share a deadline or budget if it affects those choices.</p></div>
+          </details>
+          <details name="faq">
+            <summary>Can you take over an existing app?<span class="plus"></span></summary>
+            <div class="service-detail"><p>Yes. We start by reviewing the codebase, deployment setup and known issues. We can then prioritise fixes, add features or plan a gradual migration.</p></div>
+          </details>
+          <details name="faq">
+            <summary>Do you support products after launch?<span class="plus"></span></summary>
+            <div class="service-detail"><p>Yes. We can monitor releases, investigate issues and maintain your infrastructure. We agree on the level of ongoing support when we plan the project.</p></div>
+          </details>
+          <details name="faq">
+            <summary>Can I list my PG on BedNear?<span class="plus"></span></summary>
+            <div class="service-detail"><p>BedNear is still in development. If you manage a PG, tell us where it is, how many rooms you have and how you track vacancies. We’ll use that information to discuss a potential partnership.</p><a class="context-link" href="#contact" data-service="BedNear Partnership">Contact the BedNear team</a></div>
+          </details>
+        </div>
+      </div>
+    </section>
     <section id="contact" tabindex="-1" class="section rule" aria-labelledby="contact-title">
       <div class="shell split">
         <div class="section-intro">
           <p class="eyebrow">Get in touch</p>
-          <h2 id="contact-title">Let’s talk<span>.</span></h2>
+          <h2 id="contact-title">Let’s <em>talk.</em></h2>
           <p>Have a product in mind or a system that needs work? Tell us where you’d like to start.</p>
+          <a class="inline-link plan-again" href="#planner" aria-haspopup="dialog">Build a project brief</a>
           <address>
             <div><a href="mailto:infomavionix@gmail.com"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-mail"/></svg>infomavionix@gmail.com</a>
               <button type="button" class="copy" aria-label="Copy email address" title="Copy email address"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-copy"/></svg></button>
@@ -247,6 +300,7 @@
         <a href="#services">Services</a>
         <a href="#about">About</a>
         <a href="#bednear">BedNear</a>
+        <a href="#faq">FAQs</a>
         <a href="#contact">Contact</a>
       </nav>
       <small>© <span id="year">2026</span> Mavionix Tech Private Limited</small>
@@ -290,6 +344,82 @@
       <h3>Astro Pandit</h3>
       <p>Pandits have a separate experience to share their details and manage consultation requests. We work with Sri G Vedic on both mobile and web, improving the two sides of the service together.</p>
       <a class="button secondary" target="_blank" rel="noopener noreferrer" href="https://srigvedic.com/">Visit Sri G Vedic</a>
+    </div>
+  </dialog>
+  <dialog id="planner" class="detail" aria-labelledby="plan-title">
+    <div class="detail-top">
+      <p class="eyebrow">Project planner</p>
+      <button type="button" class="dismiss" aria-label="Close project planner" autofocus><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-close"/></svg></button>
+    </div>
+    <form id="brief-form" class="detail-body">
+      <div id="steps">Step 1 of 3</div>
+      <h2 id="plan-title" tabindex="-1">What do you need?</h2>
+      <fieldset class="choices">
+        <legend>Choose the main service for your project.</legend>
+              <label><input type="radio" name="category" value="Web Development" required><span>Web Development<svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-check"/></svg></span></label>
+              <label><input type="radio" name="category" value="Mobile Development" required><span>Mobile Development<svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-check"/></svg></span></label>
+              <label><input type="radio" name="category" value="Cloud &amp; DevOps" required><span>Cloud &amp; DevOps<svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-check"/></svg></span></label>
+              <label><input type="radio" name="category" value="AI Solutions" required><span>AI Solutions<svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-check"/></svg></span></label>
+              <label><input type="radio" name="category" value="API &amp; Integrations" required><span>API &amp; Integrations<svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-check"/></svg></span></label>
+              <label><input type="radio" name="category" value="Healthcare Software" required><span>Healthcare Software<svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-check"/></svg></span></label>
+              <label><input type="radio" name="category" value="Maintenance / Modernization" required><span>Maintenance / Modernization<svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-check"/></svg></span></label>
+              <label><input type="radio" name="category" value="BedNear Partnership" required><span>BedNear Partnership<svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-check"/></svg></span></label>
+      </fieldset>
+      <fieldset class="choices" hidden disabled>
+        <legend>Choose the stage that best describes your project.</legend>
+              <label><input type="radio" name="stage" value="Exploring an idea" required><span>Exploring an idea<svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-check"/></svg></span></label>
+              <label><input type="radio" name="stage" value="Ready to build" required><span>Ready to build<svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-check"/></svg></span></label>
+              <label><input type="radio" name="stage" value="Improving a live product" required><span>Improving a live product<svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-check"/></svg></span></label>
+              <label><input type="radio" name="stage" value="Ongoing support" required><span>Ongoing support<svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-check"/></svg></span></label>
+        <label class="block">Preferred timeline
+          <span class="select"><select name="timeline">
+            <option>Flexible</option><option>Within a month</option><option>1–3 months</option><option>3–6 months</option><option>More than 6 months</option>
+          </select></span>
+        </label>
+        <label class="block">What would you like to achieve? <span>(optional)</span>
+          <textarea rows="3" maxlength="1200" name="goal" placeholder="For example, let students compare rooms near campus"></textarea>
+        </label>
+      </fieldset>
+      <fieldset class="review" hidden disabled>
+        <legend>Review your notes before adding them to the enquiry form. You can still edit them there.</legend>
+        <output id="draft"></output>
+        <p>Nothing is sent until you choose Send Enquiry.</p>
+      </fieldset>
+      <div class="plan-actions">
+        <button type="button" id="previous" class="button secondary" hidden>Back</button>
+        <button type="submit" class="button primary">Continue</button>
+      </div>
+    </form>
+  </dialog>
+  <dialog class="detail reel" id="showreel" aria-label="Mavionix showreel">
+    <div class="film">
+      <div class="scene title-card" data-start="0">
+        <img src="assets/mavionix-glass.webp" loading="lazy" width="1536" height="1024" alt="">
+        <div><small>Bengaluru, India</small><strong>Mavionix</strong><p>Software built for real life.</p></div>
+      </div>
+      <div class="scene demo-card" data-start="4" hidden>
+        <img src="assets/bednear.webp" loading="lazy" width="1536" height="1024" alt="">
+        <div><small>In development · Concept</small><strong>BedNear</strong><p>Find a PG closer to campus.</p></div>
+      </div>
+      <div class="scene demo-card warm" data-start="9" hidden>
+        <img src="assets/sri-g-vedic.webp" loading="lazy" width="1536" height="1024" alt="">
+        <div><small>Client project · Concept</small><strong>Sri G Vedic</strong><p>One consultation, two connected apps.</p></div>
+      </div>
+      <div class="scene feature-card" data-start="14" hidden>
+        <div><small>From design to deployment</small><strong>One team.</strong>
+          <div class="film-icons"><span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-web"/></svg>Web</span><span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-mobile"/></svg>Mobile</span><span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-cloud"/></svg>Cloud</span><span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-ai"/></svg>AI</span></div>
+        </div>
+      </div>
+      <div class="scene final-card" data-start="19" hidden>
+        <img src="assets/bengaluru.webp" width="1672" height="941" loading="lazy" alt="">
+        <div><small>Mavionix</small><strong>What will<br>you build?</strong><a href="#contact" class="button primary">Let’s talk</a></div>
+      </div>
+      <button type="button" aria-label="Close showreel" class="dismiss" autofocus><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-close"/></svg></button>
+    </div>
+    <div class="player">
+      <button id="playback" type="button" aria-label="Pause showreel"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-pause"/></svg></button>
+      <input type="range" min="0" max="24" step=".1" value="0" id="scrub" aria-label="Showreel position in seconds">
+      <span id="elapsed">0:00</span> / 0:24
     </div>
   </dialog>
 </body>

@@ -33,6 +33,7 @@ const navLinks = [...menu.querySelectorAll('a')];
 let previousSection;
 let frameRequested = false;
 function updateSection() {
+  header.classList.toggle("pinned", window.scrollY > 24);
   const threshold = Math.min(window.innerHeight * .34, 310);
   let current = 'home';
   for (const section of sections) {
@@ -56,25 +57,6 @@ function scheduleUpdate() {
 window.addEventListener('scroll', scheduleUpdate, { passive:true });
 window.addEventListener('resize', scheduleUpdate);
 updateSection();
-
-// Let the light follow the pointer without running a rendering loop.
-const hero = document.querySelector('.hero');
-const light = document.querySelector('.hero-light');
-const allowMotion = matchMedia('(hover: hover) and (pointer: fine) and (min-width: 961px) and (prefers-reduced-motion: no-preference)');
-function moveLight(event) {
-  const x = (event.clientX / window.innerWidth - 0.5) * 18;
-  const y = (event.clientY / window.innerHeight - 0.5) * 12;
-  light.style.transform = 'translate(' + x + 'px,' + y + 'px)';
-}
-function resetLight() { light.style.transform = ''; }
-function setMotion() {
-  hero.removeEventListener('pointermove', moveLight);
-  resetLight();
-  if (allowMotion.matches) hero.addEventListener('pointermove', moveLight, {passive:true});
-}
-hero.addEventListener('pointerleave', resetLight);
-allowMotion.addEventListener('change', setMotion);
-setMotion();
 
 // Keep the studio clock in Indian Standard Time even for visitors overseas.
 const localTime = new Intl.DateTimeFormat('en-GB', {
@@ -105,6 +87,7 @@ function showProject(dialog) {
   if (dialog.open) return;
   dialog.showModal();
   dialog.scrollTop = 0;
+  dialog.dispatchEvent(new Event('opened'));
 }
 function syncLocation() {
   const target = document.getElementById(location.hash.slice(1));
@@ -114,7 +97,7 @@ function syncLocation() {
   }
   if (target instanceof HTMLDetailsElement) {
     target.open = true;
-    const services = document.querySelector('#services');
+    const services = target.closest('section');
     const headerHeight = header.offsetHeight;
     const targetBottom = target.getBoundingClientRect().bottom - services.getBoundingClientRect().top;
     // Keep the section title in view whenever the whole answer fits below it.
@@ -127,10 +110,11 @@ function dismiss(dialog) {
   if (history.state?.project === dialog.id) {
     history.back();
   } else {
-    history.replaceState(null, '', '#work');
-    document.querySelector('#work').scrollIntoView();
+    const fallback = ['bednear','sri-g-vedic'].includes(dialog.id) ? '#work' : '#home';
+    history.replaceState(null, '', fallback);
+    document.querySelector(fallback).scrollIntoView();
   }
-  const focusTarget = opener?.offsetWidth ? opener : document.querySelector('.project-link[href="#' + dialog.id + '"]');
+  const focusTarget = opener && !opener.offsetWidth ? toggle : opener || document.querySelector('a[href="#' + dialog.id + '"]');
   focusTarget?.focus({ preventScroll:true });
   opener = null;
 }
@@ -183,7 +167,7 @@ document.querySelectorAll('a[href^="#"]').forEach(link => {
 });
 serviceInput.addEventListener('change', () => { prefill = ''; });
 window.addEventListener('hashchange', syncLocation);
-syncLocation();
+document.addEventListener('DOMContentLoaded',syncLocation);
 
 // Clipboard support is optional. The address remains selectable on file://.
 const copyButton = document.querySelector('.copy');
