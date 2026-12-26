@@ -5,71 +5,37 @@
   const icon = name => '<svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-' + name + '"/></svg>';
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
 
-  // Stars follow the coordinates of the illustration. Suspend rendering when
-  // the section is off screen, the browser is hidden, or a dialog is active.
-  const canvas = $('#lights');
-  const ctx = canvas.getContext('2d');
-  const motion = $('.motion');
-  let still = reduced.matches;
-  let visible = false;
-  let timer = 0;
-  const paths = [
-    [960,535,957,228], [966,215,1198,434], [994,205,1201,369],
-    [1234,327,1443,147], [1454,158,1450,520], [1328,402,1334,527],
-    [1045,544,1264,445], [1264,445,1448,224]
-  ];
-  const stars = Array.from({length:315}, (_,index) => {
-    const [x,y,X,Y] = paths[index%paths.length];
-    const ratio = Math.random();
-    const width = index<140 ? 18 : 120;
-    return {
-      x:x+(X-x)*ratio+(Math.random()-.5)*width,
-      y:y+(Y-y)*ratio+(Math.random()-.5)*width,
-      radius: .55+Math.random()*1.7,
-      phase:Math.random()*6.28,
-      rate:.001+Math.random()*.0017
-    };
-  });
-  canvas.width=1672;
-  canvas.height=941;
-  function sparkle() {
-    const t=performance.now();
-    ctx.clearRect(0,0,1672,941);
-    ctx.fillStyle='#ddfaff';
-    stars.forEach((s,index)=>{
-      const glow = Math.pow((1+Math.sin(t*s.rate+s.phase))*.5,4);
-      if (glow<.05) return;
-      ctx.globalAlpha=glow;
-      const r = s.radius * (.65 + glow*.7);
-      ctx.beginPath();
-      ctx.arc(s.x,s.y,r,0,Math.PI*2);
-      ctx.fill();
-      if (index%14===0) {
-        ctx.globalAlpha=glow*.58;
-        ctx.fillRect(s.x-r*5,s.y-.55,10*r,1.1);
-        ctx.fillRect(s.x-.55,s.y-3*r,1.1,6*r);
-      }
+  // A real contact card. Use transforms for the tilt, and keep the text in
+  // the DOM so phone, email and vCard actions also work with the keyboard.
+  const art=$('.artifact'), card=$('.float-card'), front=$('.front');
+  const reverse=$('.reverse'), flipBack=reverse.querySelector('.turn');
+  let frame=0;
+  function tilt(x,y){
+    cancelAnimationFrame(frame);
+    frame=requestAnimationFrame(()=>{
+      card.style.setProperty('--tilt-x', (-y*10)+'deg');
+      card.style.setProperty('--tilt-y', (x*14)+'deg');
+      card.style.setProperty('--glint', (42+x*34)+'%');
     });
   }
-  function updateMotion() {
-    clearInterval(timer);
-    const label = (still?'Play':'Pause') + ' sky animation';
-    motion.title=label;
-    motion.setAttribute('aria-label',label);
-    motion.innerHTML=icon(still?'play':'pause');
-    if (still || document.hidden || !visible || $('dialog[open]')) return;
-    sparkle();
-    timer=setInterval(sparkle, 50);
-  }
-  motion.hidden=false;
-  motion.addEventListener('click',()=>{still=!still;updateMotion()});
-  new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;updateMotion()}).observe(canvas);
-  reduced.addEventListener('change',()=>{still=reduced.matches;updateMotion()});
-  document.addEventListener('visibilitychange',updateMotion);
-  document.querySelectorAll('dialog').forEach(d=>{
-    d.addEventListener('opened',updateMotion);
-    d.addEventListener('close',updateMotion);
+  art.addEventListener('pointermove',e=>{
+    if(reduced.matches||e.pointerType!=='mouse'||front.inert)return;
+    const r=art.getBoundingClientRect();
+    tilt((e.clientX-r.left)/r.width-.5,(e.clientY-r.top)/r.height-.5);
   });
+  art.addEventListener('pointerleave',()=>tilt(0,0));
+  function flip(value){
+    tilt(0,0);
+    card.classList.toggle('flipped',value);
+    front.setAttribute('aria-expanded',String(value));
+    front.inert=value;
+    reverse.inert=!value;
+    (value?flipBack:front).focus({preventScroll:true});
+  }
+  front.addEventListener('click',()=>flip(true));
+  flipBack.addEventListener('click',()=>flip(false));
+  card.addEventListener('keydown',e=>{if(e.key==='Escape'&&front.inert)flip(false)});
+  document.querySelectorAll('a[href="#home"]').forEach(a=>a.addEventListener('click',()=>{if(front.inert)flip(false)}));
 
   // Standalone demos. No search, shortlist or consultation data is transmitted.
   const bed = $('#bed-app'), vedic = $('#vedic-app');
@@ -82,6 +48,33 @@
   let roomFilter='All',roomPage='list',selectedRoom=0,previousPage='list';
   const currency=n=>'₹'+n.toLocaleString('en-IN');
   const photo=room=>'<span class="room-photo" style="--position:'+room.position+'%" role="img" aria-label="'+room.beds+' room at '+room.title+'"></span>';
+  let gallery=[],featured=0;
+  function updatePhoto(){
+    const room=rooms[featured];
+    $('.room-view').style.setProperty('--position',room.position+'%');
+    $('#photo-name').textContent=room.title;
+    $('#photo-detail').textContent=currency(room.rent)+' / month · '+room.beds+' room · '+room.km+' km';
+    $('#photo-save').setAttribute('aria-label',(saved.has(featured)?'Remove ':'Save ')+room.title+' in gallery');
+    $('#photo-save').setAttribute('aria-pressed',String(saved.has(featured)));
+    $('#photo-save').hidden=!gallery.length;
+    $('.photo-controls').hidden=gallery.length<2;
+    bed.querySelectorAll('.room-row').forEach(row=>{
+      row.classList.toggle('featured',Number(row.querySelector('[data-room]').dataset.room)===featured);
+    });
+  }
+  document.querySelectorAll('[data-step]').forEach(control=>control.addEventListener('click',()=>{
+    if(!gallery.length)return;
+    featured=gallery[(gallery.indexOf(featured)+Number(control.dataset.step)+gallery.length)%gallery.length];
+    updatePhoto();
+  }));
+  $('#photo-save').addEventListener('click',()=>{
+    if(roomPage==='compare'){
+      roomPage='saved';
+      renderRooms();
+    }
+    bed.querySelector('[data-save="'+featured+'"]')?.click();
+    if(!$('#photo-save').hidden)$('#photo-save').focus({preventScroll:true});
+  });
   function renderRooms(focus) {
     const ids=rooms.map((room,index)=>index).filter(index=>{
       const r=rooms[index];
@@ -121,6 +114,9 @@
         '<p class="app-note" role="status">'+(saved.size?'Save one more room to compare.':'Save two rooms to compare.')+'</p>';
     }
     bed.innerHTML=header+'</div>'+content;
+    gallery=roomPage==='room'?[selectedRoom]:ids;
+    if(!gallery.includes(featured))featured=gallery[0]??0;
+    updatePhoto();
     if(focus) (bed.querySelector(focus)||bed.querySelector('button'))?.focus({preventScroll:true});
   }
   bed.addEventListener('click',e=>{
@@ -140,6 +136,7 @@
         note.textContent='Remove a saved room before adding another.';
         return;
       } else saved.add(id);
+      featured=id;
       focus='[data-save="'+id+'"]';
     }
     renderRooms(focus);
@@ -163,6 +160,7 @@
         (done?'':'<button class="compare-choice" data-mode="choose">Edit request</button>');
     }
     vedic.innerHTML=start+body;
+    $('#selection').textContent=mode==='confirmed'?'Sample request accepted':topic||slot?[topic,slot&&slot+' IST'].filter(Boolean).join(' · '):'Choose a topic and a time';
     if(focus) (vedic.querySelector(focus)||vedic.querySelector('button')).focus({preventScroll:true});
   }
   vedic.addEventListener('click',e=>{
@@ -186,6 +184,55 @@
   }
   buttons.forEach(b=>b.addEventListener('click',()=>choose(b)));
   renderRooms();
+  const showcase=$('.showcase'), viewport=$('.studio-window');
+  const theater=$('#theater'), expand=$('#expand');
+  const deviceButtons=[...document.querySelectorAll('[data-device]')];
+  const compact=matchMedia('(max-width:760px)');
+  let device='desktop';
+  function setDevice(){
+    showcase.dataset.size=compact.matches?'phone':device;
+    deviceButtons.forEach(btn=>btn.setAttribute('aria-pressed',String(btn.dataset.device===showcase.dataset.size)));
+    theater.dataset.size=showcase.dataset.size;
+  }
+  compact.addEventListener('change',setDevice);
+  deviceButtons.forEach(btn=>btn.addEventListener('click',()=>{device=btn.dataset.device;setDevice()}));
+  setDevice();
+  $('#demo-reset').addEventListener('click',()=>{
+    if(vedic.hidden){
+      roomFilter='All';
+      roomPage=previousPage='list';
+      featured=selectedRoom=0;
+      saved.clear();
+      renderRooms();
+    }else{
+      topic=slot='';
+      mode='choose';
+      renderVedic();
+    }
+  });
+  // Move a single preview into the dialog instead of cloning any app state.
+  function updateExpand(expanded){
+    expand.setAttribute('aria-expanded',String(expanded));
+    expand.title=expanded?'Close expanded preview':'Expand preview';
+    expand.setAttribute('aria-label',expand.title);
+    expand.innerHTML=icon(expanded?'contract':'expand');
+  }
+  expand.addEventListener('click',()=>{
+    if(theater.open){theater.close();return;}
+    showcase.style.minHeight=showcase.offsetHeight+'px';
+    theater.append(viewport);
+    updateExpand(true);
+    theater.showModal();
+    expand.focus({preventScroll:true});
+  });
+  theater.addEventListener('close',()=>{
+    showcase.prepend(viewport);
+    showcase.style.removeProperty('min-height');
+    updateExpand(false);
+    expand.focus({preventScroll:true});
+  });
+  theater.addEventListener('click',e=>{if(e.target===theater)theater.close()});
+  window.addEventListener('hashchange',()=>{if(theater.open)theater.close()});
 
   // The planner creates a local text draft, never an enquiry on its own.
   const wizard=$('#brief-form'), planner=$('#planner');
@@ -194,6 +241,65 @@
   const title=$('#plan-title'),draft=$('#draft');
   const reviewNote=wizard.querySelector('.review p'), defaultNote=reviewNote.textContent;
   let current=0, previousDraft='';
+
+  // Keep each set of feature choices separate while exploring services.
+  const scopes=[...document.querySelectorAll('.scope')];
+  const goals=[...document.querySelectorAll('[data-goal]')];
+  const narrow=window.matchMedia('(max-width:810px)');
+  const selectGoal=(button,scroll=false)=>{
+    goals.forEach(b=>b.setAttribute('aria-pressed',String(b===button)));
+    scopes.forEach(panel=>panel.hidden=panel.id!==button.getAttribute('aria-controls'));
+    if(scroll){
+      const dest=narrow.matches?document.getElementById(button.getAttribute('aria-controls')):$('#services');
+      dest.scrollIntoView({block:'start'});
+    }
+  };
+  const goalAtHash=()=>goals.find(btn=>'#'+btn.id===location.hash);
+  function openLinkedGoal(){
+    const target=goalAtHash();
+    if(target)selectGoal(target,true);
+  }
+  window.addEventListener('hashchange',openLinkedGoal);
+  document.addEventListener('DOMContentLoaded',openLinkedGoal);
+  document.querySelectorAll('.rail a').forEach(a=>a.addEventListener('click',event=>{
+    if(event.altKey||event.metaKey||event.shiftKey||event.ctrlKey)return;
+    event.preventDefault();
+    if(location.hash!==a.hash)history.pushState(null,'',a.hash);
+    const target=goalAtHash();
+    target.focus({preventScroll:true});
+    selectGoal(target,true);
+  }));
+  goals.forEach(button=>button.addEventListener('click',()=>{
+    history.replaceState(null,'','#'+button.id);
+    selectGoal(button,narrow.matches);
+  }));
+  const features=$('#plan-features');
+  function selectedFeatures(){
+    const relevant=scopes.find(panel=>panel.dataset.category===wizard.elements.category.value);
+    if(!relevant)return [];
+    return [...relevant.querySelectorAll('input:checked')].map(el=>el.value);
+  }
+  scopes.forEach(panel=>{
+    const action=panel.querySelector('.make-plan');
+    panel.addEventListener('change',()=>{
+      const count=panel.querySelectorAll('input:checked').length;
+      action.firstChild.nodeValue=count?'Plan with '+count+(count===1?' feature ':' features '):'Plan this project ';
+    });
+    action.addEventListener('click',()=>{
+      wizard.elements.category.value=panel.dataset.category;
+    },true);
+  });
+  $('.save-draft').addEventListener('click',()=>{
+    const file=new Blob(['Mavionix — Project brief\r\n\r\n',draft.value,'\r\n\r\nContact Mavionix at infomavionix@gmail.com\r\n'],{type:'text/plain;charset=utf-8'});
+    const url=URL.createObjectURL(file);
+    const a=document.createElement('a');
+    a.href=url;
+    a.download='Mavionix-project-brief.txt';
+    document.body.append(a);
+    a.click();
+    a.remove();
+    setTimeout(()=>URL.revokeObjectURL(url),30000);
+  });
   function showStep(step,autofocus=true){
     current=step;
     pages.forEach((page,index)=>{page.disabled=page.hidden=step!==index;});
@@ -201,17 +307,20 @@
     title.textContent=['What do you need?','Where are you now?','Your project brief'][step];
     back.hidden=!step;
     forward.textContent=['Continue','Review brief','Use this brief'][step];
+    const chosen=selectedFeatures();
+    features.hidden=!chosen.length;
+    features.textContent=chosen.length?'Included in this brief: '+chosen.join(', '):'';
     if(step===2){
       reviewNote.textContent=defaultNote;
       const fields=wizard.elements;
-      draft.value=['Service: '+fields.category.value,'Stage: '+fields.stage.value,'Preferred timeline: '+fields.timeline.value,
+      draft.value=['Service: '+fields.category.value,chosen.length?'Features: '+chosen.join(', '):'','Stage: '+fields.stage.value,'Preferred timeline: '+fields.timeline.value,
         fields.goal.value.trim()].filter(Boolean).join('\n');
     }
     planner.scrollTop=0;
     if(autofocus)title.focus({preventScroll:true});
   }
   back.addEventListener('click',()=>showStep(current-1));
-  planner.addEventListener('opened',()=>showStep(0,false));
+  planner.addEventListener('opened',()=>showStep(opener?.classList.contains('make-plan')?1:0,false));
   wizard.addEventListener('submit',event=>{
     event.preventDefault();
     if(current<2){showStep(current+1);return;}
@@ -229,12 +338,17 @@
     contact.elements.service.value=wizard.elements.category.value;
     contact.elements.service.dispatchEvent(new Event('change'));
     planner.close();
+    opener=null;
     history.replaceState(null,'','#contact');
     $('#contact').scrollIntoView();
     contact.elements.name.focus({preventScroll:true});
   });
   $('#contactForm').addEventListener('reset',()=>{
     wizard.reset();
+    scopes.forEach(panel=>{
+      panel.querySelectorAll('input').forEach(el=>el.checked=false);
+      panel.dispatchEvent(new Event('change'));
+    });
     previousDraft='';
   });
 
@@ -292,9 +406,15 @@
   scrub.addEventListener('input',()=>{
     currentTime=Number(scrub.value);
     tick=performance.now();
-    renderReel();
+    if(!running || currentTime===duration)play(false);
+    else renderReel();
   });
-  reel.addEventListener('opened',()=>{currentTime=0;play(true);});
+  reel.addEventListener('opened',()=>{
+    // Start loading the product art while the opening scene is playing.
+    reel.querySelectorAll('img').forEach(image=>image.loading='eager');
+    currentTime=0;
+    play(true);
+  });
   reel.addEventListener('close',()=>play(false));
   document.addEventListener('visibilitychange',()=>{if(document.hidden&&running)play(false);});
 })();

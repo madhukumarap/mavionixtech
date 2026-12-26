@@ -78,7 +78,7 @@ document.querySelector('#year').textContent = new Date().getFullYear();
 
 // Project detail links support bookmarks, Back and Forward. Opening a dialog
 // should leave the visitor's scroll position on the main page untouched.
-const dialogs = [...document.querySelectorAll('dialog')];
+const dialogs = [...document.querySelectorAll('dialog.detail')];
 const form = document.querySelector('#contactForm');
 const serviceInput = form.elements.service;
 let opener = null;

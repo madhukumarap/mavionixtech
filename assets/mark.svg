@@ -1,25 +1,25 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 588 484" fill="none">
   <defs>
     <linearGradient id="a" x1="60" y1="201" x2="161" y2="433" gradientUnits="userSpaceOnUse">
-      <stop stop-color="#001546"/><stop offset="1" stop-color="#0742c2"/>
+      <stop stop-color="#79758d"/><stop offset="1" stop-color="#d2d0e4"/>
     </linearGradient>
     <linearGradient id="b" x1="20" y1="214" x2="20" y2="482" gradientUnits="userSpaceOnUse">
-      <stop stop-color="#1774fa"/><stop offset="1" stop-color="#002ab0"/>
+      <stop stop-color="#f9faff"/><stop offset="1" stop-color="#ccc8e2"/>
     </linearGradient>
     <linearGradient id="c" x1="415" y1="118" x2="314" y2="261" gradientUnits="userSpaceOnUse">
-      <stop stop-color="#5af4ff"/><stop offset=".6" stop-color="#009bff"/><stop offset="1" stop-color="#0045f7"/>
+      <stop stop-color="#ebecfa"/><stop offset=".6" stop-color="#b4aeca"/><stop offset="1" stop-color="#858098"/>
     </linearGradient>
     <linearGradient id="d" x1="15" y1="96" x2="343" y2="359" gradientUnits="userSpaceOnUse">
-      <stop stop-color="#0030a8"/><stop offset=".33" stop-color="#0071ff"/><stop offset=".72" stop-color="#4cf2ff"/><stop offset="1" stop-color="#009bff"/>
+      <stop stop-color="#ffffff"/><stop offset=".33" stop-color="#f5f3fe"/><stop offset=".72" stop-color="#c7c3d6"/><stop offset="1" stop-color="#f2f3ff"/>
     </linearGradient>
     <linearGradient id="e" x1="426" y1="384" x2="608" y2="459" gradientUnits="userSpaceOnUse">
-      <stop stop-color="#00228b"/><stop offset=".6" stop-color="#006bff"/><stop offset="1" stop-color="#00edff"/>
+      <stop stop-color="#bbb6da"/><stop offset=".6" stop-color="#f3f1ff"/><stop offset="1" stop-color="#ffffff"/>
     </linearGradient>
     <linearGradient id="f" x1="501" y1="3" x2="473" y2="264" gradientUnits="userSpaceOnUse">
-      <stop stop-color="#00faff"/><stop offset=".54" stop-color="#00a4ff"/><stop offset="1" stop-color="#0046fa"/>
+      <stop stop-color="#ffffff"/><stop offset=".54" stop-color="#f6f7fd"/><stop offset="1" stop-color="#c0c0d0"/>
     </linearGradient>
     <linearGradient id="g" x1="97" y1="491" x2="476" y2="192" gradientUnits="userSpaceOnUse">
-      <stop stop-color="#0039df"/><stop offset=".55" stop-color="#00ddff"/><stop offset="1" stop-color="#8af7ff"/>
+      <stop stop-color="#a39dd4"/><stop offset=".55" stop-color="#e7e3fc"/><stop offset="1" stop-color="#ffffff"/>
     </linearGradient>
   </defs>
   <path fill="url(#a)" d="M0 159v313q0 14 13 10l110-44q21-8 21-30V212Z"/>
